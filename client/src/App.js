@@ -7,6 +7,7 @@ import { useState } from "react";
 import Authentication from "./pages/Authentication";
 import ShopListing from "./pages/ShopListing";
 import Favourite from "./pages/Favourite";
+import Wishlist from "./pages/Wishlist";
 import Cart from "./pages/Cart";
 import ProductDetails from "./pages/ProductDetails";
 import { useDispatch, useSelector } from "react-redux";
@@ -37,6 +38,7 @@ function App() {
             <Route path="/" exact element={<Home />} />
             <Route path="/shop" exact element={<ShopListing />} />
             <Route path="/favorite" exact element={<Favourite />} />
+            <Route path="/wishlist" exact element={<Wishlist />} />
             <Route path="/cart" exact element={<Cart />} />
             <Route path="/shop/:id" exact element={<ProductDetails />} />
           </Routes>

@@ -47,6 +47,22 @@ export const deleteFromFavourite = async (token, data) =>
     headers: { Authorization: `Bearer ${token}` },
   });
 
+//Wishlist
+
+export const getWishlist = async (token) =>
+  await API.get(`/user/wishlist`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+
+export const toggleWishlist = async (token, productId) =>
+  await API.post(
+    `/user/wishlist/${productId}`,
+    {},
+    {
+      headers: { Authorization: `Bearer ${token}` },
+    }
+  );
+
 //Orders
 
 export const placeOrder = async (token, data) =>

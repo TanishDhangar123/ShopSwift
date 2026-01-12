@@ -12,6 +12,8 @@ import {
   deleteFromFavourite,
   getFavourite,
   getProductDetails,
+  getWishlist,
+  toggleWishlist,
 } from "../api";
 
 const Container = styled.div`
@@ -134,6 +136,23 @@ const ProductDetails = () => {
   const [favorite, setFavorite] = useState(false);
   const [favoriteLoading, setFavoriteLoading] = useState(false);
   const [cartLoading, setCartLoading] = useState(false);
+  const [wishlist, setWishlist] = useState(false);
+  const [wishlistLoading, setWishlistLoading] = useState(false);
+
+  const ensureAuth = () => {
+    const token = localStorage.getItem("krist-app-token");
+    if (!token) {
+      dispatch(
+        openSnackbar({
+          message: "Please login to use wishlist",
+          severity: "info",
+        })
+      );
+      navigate("/");
+      return null;
+    }
+    return token;
+  };
 
   const getProduct = async () => {
     setLoading(true);
@@ -197,6 +216,51 @@ const ProductDetails = () => {
         );
       });
   };
+  const checkWishlist = async () => {
+    setWishlistLoading(true);
+    const token = localStorage.getItem("krist-app-token");
+    if (!token || !product?._id) {
+      setWishlistLoading(false);
+      return;
+    }
+    await getWishlist(token)
+      .then((res) => {
+        const isInWishlist = res.data?.some(
+          (item) => item._id === product?._id
+        );
+        setWishlist(isInWishlist);
+        setWishlistLoading(false);
+      })
+      .catch((err) => {
+        setWishlistLoading(false);
+        dispatch(
+          openSnackbar({
+            message: err.message,
+            severity: "error",
+          })
+        );
+      });
+  };
+
+  const handleToggleWishlist = async () => {
+    const token = ensureAuth();
+    if (!token || !product?._id) return;
+    setWishlistLoading(true);
+    await toggleWishlist(token, product?._id)
+      .then(() => {
+        setWishlist((prev) => !prev);
+        setWishlistLoading(false);
+      })
+      .catch((err) => {
+        setWishlistLoading(false);
+        dispatch(
+          openSnackbar({
+            message: err.message,
+            severity: "error",
+          })
+        );
+      });
+  };
   const checkFavourite = async () => {
     setFavoriteLoading(true);
     const token = localStorage.getItem("krist-app-token");
@@ -221,8 +285,15 @@ const ProductDetails = () => {
 
   useEffect(() => {
     getProduct();
-    checkFavourite();
   }, []);
+
+  useEffect(() => {
+    if (product?._id) {
+      checkFavourite();
+      checkWishlist();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [product?._id]);
 
   return (
     <Container>
@@ -277,6 +348,15 @@ const ProductDetails = () => {
                 outlined
                 isLoading={favoriteLoading}
                 onClick={() => (favorite ? removeFavorite() : addFavorite())}
+              />
+              <Button
+                text={
+                  wishlist ? "Remove from Wishlist" : "Add to Wishlist"
+                }
+                full
+                outlined
+                isLoading={wishlistLoading}
+                onClick={handleToggleWishlist}
               />
             </ButtonWrapper>
           </Details>
