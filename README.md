@@ -1,58 +1,50 @@
-# MERN E-commerce Website
+# ShopSwift-commerce Website
 
-Welcome to the MERN E-commerce Website! This full-stack web application is built using the MERN stack (MongoDB, Express.js, React.js, and Node.js) to provide a seamless online shopping experience.
+# ShopSwift — MERN E-Commerce Platform
+
+ShopSwift is a full-stack e-commerce web application built using the MERN stack. It provides a modern online shopping experience with secure authentication, product discovery, wishlist, reviews/ratings, cart & checkout, Stripe payments, and an admin dashboard for managing products and orders.
+
+---
+
+## Live Demo
+- **Frontend:** <YOUR_VERCEL_URL>
+- **Backend API:** <YOUR_RENDER_URL>
+
+---
 
 ## Features
- 
-- **User Authentication**: Secure user registration and login with JWT. 
-- **Product Management**: Admins can add, edit, and delete products.
-- **Shopping Cart**: Users can add products to the cart and proceed to checkout. 
-- **Order Management**: Track orders, order history, and manage order status.
-- **Payment Integration**: Integrated with Stripe for secure payments.
-- **Responsive Design**: Mobile-friendly and optimized for various devices.
-- **Search and Filter**: Search products by name, category, and more.
 
-## Installation
+### User Features
+- JWT-based authentication (Register / Login)
+- Product browsing with **Search, Filter, Sort, Pagination**
+- Product details page with **Reviews & Ratings**
+- Wishlist (Add/Remove items)
+- Cart management (Add/Remove/Update quantity)
+- Secure checkout with **Stripe payments**
+- Order tracking and order history
 
-1. Clone the repository:
-    ```bash
-    git clone https://github.com/AkashKobal/MERN-E-Commerce-.git
-    ```
-2. Navigate to the project directory:
-    ```bash
-    cd MERN-E-Commerce-
-    ```
-3. Install dependencies for both client and server:
-    ```bash
-    cd client && npm install
-    cd ../server && npm install
-    ```
-4. Create a `.env` file in the server directory and add the following environment variables:
-    ```
-    MONGO_URI=your_mongo_db_connection_string
-    JWT_SECRET=your_jwt_secret
-    STRIPE_SECRET_KEY=your_stripe_secret_key
-    ```
-5. Start the development server:
-    ```bash
-    cd server && npm run dev
-    cd ../client && npm start
-    ```
+### Admin Features
+- Admin dashboard access
+- Product management (Add / Edit / Delete)
+- Order management (View / Update status)
 
-## Usage
+---
 
-1. Register a new user account or login with an existing account.
-2. Browse products and add desired items to the shopping cart.
-3. Proceed to checkout and complete the payment using Stripe.
-4. Admin users can manage products and orders through the admin dashboard.
+## Tech Stack
+- **Frontend:** React.js, Redux/Context API, Tailwind CSS
+- **Backend:** Node.js, Express.js, REST APIs
+- **Database:** MongoDB (Atlas)
+- **Authentication:** JWT
+- **Payments:** Stripe
+- **Media Storage:** Cloudinary
+- **Deployment:** Vercel (Frontend), Render/Railway (Backend)
 
-## Screenshots
+---
 
-![Home Page](screenshots/home.png)
-![Product Page](screenshots/product.png)
-![Admin Dashboard](screenshots/admin.png)
+## Project Setup
 
-## Contributing
-
-Contributions are welcome! Please open an issue or submit a pull request for any improvements or bug fixes.
+### 1) Clone the repository
+```bash
+git clone https://github.com/TanishDhangar123/ShopSwift.git
+cd ShopSwift
 
