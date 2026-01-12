@@ -222,3 +222,54 @@ export const getUserFavourites = async (req, res, next) => {
     next(err);
   }
 };
+
+//Wishlist
+
+export const toggleWishlist = async (req, res, next) => {
+  try {
+    const { productId } = req.params;
+    const userJWT = req.user;
+    const user = await User.findById(userJWT.id);
+
+    if (!user) {
+      return next(createError(404, "User not found"));
+    }
+
+    const productIndex = user.wishlist.findIndex((item) =>
+      item.equals(productId)
+    );
+
+    if (productIndex !== -1) {
+      // Product is in wishlist, remove it
+      user.wishlist.splice(productIndex, 1);
+      await user.save();
+      return res
+        .status(200)
+        .json({ message: "Product removed from wishlist successfully", user });
+    } else {
+      // Product is not in wishlist, add it
+      user.wishlist.push(productId);
+      await user.save();
+      return res
+        .status(200)
+        .json({ message: "Product added to wishlist successfully", user });
+    }
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const getWishlist = async (req, res, next) => {
+  try {
+    const userId = req.user.id;
+    const user = await User.findById(userId).populate("wishlist").exec();
+
+    if (!user) {
+      return next(createError(404, "User not found"));
+    }
+
+    return res.status(200).json(user.wishlist);
+  } catch (err) {
+    next(err);
+  }
+};

@@ -33,6 +33,11 @@ const UserSchema = new mongoose.Schema(
       ref: "Products",
       default: [],
     },
+    wishlist: {
+      type: [mongoose.Schema.Types.ObjectId],
+      ref: "Products",
+      default: [],
+    },
     orders: {
       type: [mongoose.Schema.Types.ObjectId],
       ref: "Shopping-Orders",

@@ -48,6 +48,12 @@ const NavLogo = styled.div`
 const Logo = styled.img`
   height: 34px;
 `;
+const LogoText = styled.div`
+  font-size: 20px;
+  font-weight: 700;
+  margin-left: 8px;
+  color: ${({ theme }) => theme.text_primary};
+`;
 const NavItems = styled.ul`
   width: 100%;
   display: flex;
@@ -155,6 +161,7 @@ const Navbar = ({ openAuth, setOpenAuth, currentUser }) => {
 
         <NavLogo>
           <Logo src={LogoImg} />
+          <LogoText>ShopSwift</LogoText>
         </NavLogo>
 
         <NavItems>

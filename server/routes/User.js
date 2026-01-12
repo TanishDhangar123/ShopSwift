@@ -10,6 +10,8 @@ import {
   placeOrder,
   removeFromCart,
   removeFromFavorites,
+  toggleWishlist,
+  getWishlist,
 } from "../controllers/User.js";
 import { verifyToken } from "../middleware/verifyToken.js";
 
@@ -31,5 +33,9 @@ router.post("/order", verifyToken, placeOrder);
 router.get("/favorite", verifyToken, getUserFavourites);
 router.post("/favorite", verifyToken, addToFavorites);
 router.patch("/favorite", verifyToken, removeFromFavorites);
+
+//wishlist
+router.get("/wishlist", verifyToken, getWishlist);
+router.post("/wishlist/:productId", verifyToken, toggleWishlist);
 
 export default router;
